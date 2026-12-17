@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzidzo Beauté, catalogue exemple</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf5,#1a0e11);
+--ink:light-dark(#2a1418,#f6e9ea);
+--soft:light-dark(#6e5257,#c9aeb3);
+--bissap:#7a1233;
+--bissap2:#8f1a3f;
+--card:light-dark(#ffffff,#26161a);
+--line:light-dark(#ecdcd8,#3b2328);
+--tag:#ffd84d;
+--leaf:#3f8f4a;
+--wa:#1f8f4e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.demo{background:var(--tag);color:#2a1418;font-size:14px;padding:8px 16px;text-align:center}
+.demo b{font-weight:600}
+header{background:var(--bissap);color:#fff;position:relative;overflow:hidden}
+.wax{position:absolute;inset:0;opacity:.13;pointer-events:none}
+.hero{position:relative;max-width:1240px;margin:0 auto;padding:22px 18px 0;display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font:800 15px/1 Syne,sans-serif;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.logo i{width:26px;height:26px;border-radius:50%;background:var(--tag);display:inline-block;box-shadow:inset -6px -4px 0 #e9b92a}
+.stamp{font:700 20px/1 Caveat,cursive;color:var(--tag);border:2px solid var(--tag);border-radius:6px;padding:3px 10px 5px;transform:rotate(-6deg)}
+h1{font:800 clamp(36px,9vw,52px)/1.05 Syne,sans-serif;margin:18px 0 8px}
+.sub{font-size:17px;max-width:30ch;opacity:.92;margin:0}
+.note{font:700 24px/1.1 Caveat,cursive;color:var(--tag);margin:14px 0 0;transform:rotate(-2deg);display:inline-block}
+.art{width:100%;height:auto;display:block;margin-top:-6px}
+@media(min-width:760px){.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:end;padding-top:28px}.copy{padding-bottom:56px}.art{margin-top:0}}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.chips{max-width:1240px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;padding:12px 16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;font:500 15px Outfit,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--bissap);border-color:var(--bissap);color:#fff}
+.chips button:focus-visible,.btn:focus-visible,.solo:focus-visible,.bar a:focus-visible,.qty button:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+main{max-width:1240px;margin:0 auto;padding:18px 16px 120px}
+.how{font:700 22px/1.25 Caveat,cursive;color:var(--soft);margin:4px 0 18px}
+.how span{color:var(--bissap2)}
+:root[data-theme=dark] .how span{color:#ff8fae}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .how span{color:#ff8fae}}
+h2{font:800 24px/1.1 Syne,sans-serif;margin:30px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+@media(min-width:1040px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pic{position:relative;aspect-ratio:1/1;display:grid;place-items:center}
+.pic svg{width:72%;height:auto}
+.price{position:absolute;right:8px;bottom:8px;background:var(--tag);color:#2a1418;font:700 22px/1 Caveat,cursive;padding:5px 10px 6px 16px;border-radius:4px 10px 10px 4px;transform:rotate(-4deg);box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.price::before{content:"";position:absolute;left:6px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#2a1418;opacity:.5}
+.flag{position:absolute;left:8px;top:8px;font:700 18px/1 Caveat,cursive;color:#fff;background:var(--bissap);padding:3px 8px 5px;border-radius:6px;transform:rotate(3deg)}
+.body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.body h3{font:600 15px/1.25 Outfit,sans-serif;margin:0}
+.body p{font-size:13px;line-height:1.4;color:var(--soft);margin:0;flex:1}
+.acts{display:flex;gap:6px;margin-top:8px;align-items:center}
+.btn{flex:1;min-height:44px;border:0;border-radius:12px;background:var(--bissap);color:#fff;font:600 14px Outfit,sans-serif;cursor:pointer;padding:0 8px}
+.solo{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--wa);color:#fff;text-decoration:none}
+.solo svg{width:22px;height:22px}
+.qty{flex:1;display:flex;align-items:center;justify-content:space-between;border:1.5px solid var(--bissap);border-radius:12px;min-height:44px}
+.qty button{width:34px;height:42px;border:0;background:none;color:var(--ink);font:600 22px/1 Outfit,sans-serif;cursor:pointer}
+.qty b{font-weight:600}
+.info{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media(min-width:760px){.info{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.info div{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:14px 16px}
+.info h4{font:700 24px/1 Caveat,cursive;margin:0 0 6px;color:var(--bissap2)}
+:root[data-theme=dark] .info h4{color:#ff8fae}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .info h4{color:#ff8fae}}
+.info p{margin:0;font-size:15px}
+footer{font-size:13px;color:var(--soft);margin-top:28px;text-align:center}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);transform:translateY(110%);transition:transform .25s}
+.bar.on{transform:none}
+.bar a{max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:0 18px;border-radius:16px;background:var(--wa);color:#fff;text-decoration:none;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.bar a span:last-child{font:700 24px/1 Caveat,cursive;background:rgba(255,255,255,.18);padding:4px 10px 6px;border-radius:8px;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Exemple de démonstration.</b> Votre catalogue aura votre nom, vos photos, vos prix et votre numéro WhatsApp.</div>
+
+<header>
+  <svg class="wax" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><pattern id="w" width="80" height="80" patternUnits="userSpaceOnUse">
+      <circle cx="40" cy="40" r="30" fill="none" stroke="#fff" stroke-width="3"/>
+      <circle cx="40" cy="40" r="18" fill="none" stroke="#fff" stroke-width="3"/>
+      <circle cx="40" cy="40" r="6" fill="#fff"/>
+      <circle cx="0" cy="0" r="10" fill="#fff"/><circle cx="80" cy="0" r="10" fill="#fff"/>
+      <circle cx="0" cy="80" r="10" fill="#fff"/><circle cx="80" cy="80" r="10" fill="#fff"/>
+    </pattern></defs>
+    <rect width="400" height="300" fill="url(#w)"/>
+  </svg>
+  <div class="hero">
+    <div class="copy">
+      <div class="brand">
+        <span class="logo"><i></i>DZIDZO BEAUTÉ</span>
+        <span class="stamp">Exemple</span>
+      </div>
+      <h1>Soins de la peau &amp; gourdes</h1>
+      <p class="sub">Karité, savon noir, sérums et gourdes inox. Livraison dans tout Lomé.</p>
+      <span class="note">Choisissez, puis commandez en un message WhatsApp ↓</span>
+    </div>
+    <svg class="art" viewBox="0 0 420 300" role="img" aria-label="Dessin d'une gourde, d'un pot de karité, d'un savon noir et d'une feuille d'aloe vera">
+      <ellipse cx="210" cy="292" rx="200" ry="14" fill="#000" opacity=".18"/>
+      <!-- aloe -->
+      <path d="M70 290 C60 220 40 180 20 150 C60 175 80 220 88 290Z" fill="#3f8f4a"/>
+      <path d="M88 290 C92 210 110 160 135 120 C125 180 112 230 104 290Z" fill="#4fa35a"/>
+      <path d="M104 290 C120 240 150 215 180 200 C155 230 130 260 120 290Z" fill="#357c40"/>
+      <!-- gourde -->
+      <rect x="150" y="70" width="86" height="222" rx="30" fill="#f3efe9"/>
+      <rect x="150" y="150" width="86" height="70" fill="#ffd84d"/>
+      <rect x="166" y="92" width="12" height="180" rx="6" fill="#fff" opacity=".7"/>
+      <rect x="166" y="42" width="54" height="34" rx="10" fill="#b5835a"/>
+      <path d="M220 52 C252 48 254 86 228 86" fill="none" stroke="#b5835a" stroke-width="9" stroke-linecap="round"/>
+      <rect x="160" y="70" width="66" height="10" rx="4" fill="#c9c2b8"/>
+      <text x="193" y="192" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="26" fill="#7a1233">500 ml</text>
+      <!-- karité jar -->
+      <rect x="252" y="186" width="118" height="22" rx="8" fill="#5a3a24"/>
+      <rect x="256" y="204" width="110" height="88" rx="18" fill="#fff6e0"/>
+      <rect x="270" y="226" width="82" height="40" rx="6" fill="#7a1233"/>
+      <text x="311" y="253" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="22" fill="#ffd84d">karité</text>
+      <!-- savon noir -->
+      <rect x="300" y="262" width="96" height="32" rx="12" fill="#3a2a22"/>
+      <ellipse cx="330" cy="270" rx="12" ry="3" fill="#fff" opacity=".18"/>
+      <!-- droplets -->
+      <circle cx="388" cy="150" r="7" fill="#ffd84d"/>
+      <circle cx="402" cy="176" r="4" fill="#ffd84d"/>
+      <circle cx="130" cy="64" r="5" fill="#ffd84d"/>
+    </svg>
+  </div>
+</header>
+
+<nav aria-label="Rayons"><div class="chips" id="chips"></div></nav>
+
+<main>
+  <p class="how">Comment ça marche : <span>touchez « Ajouter »</span> sur ce qui vous plaît, puis envoyez tout en <span>un seul message</span>. Ou le bouton vert pour un seul article.</p>
+  <div id="list"></div>
+
+  <section class="info" aria-label="Infos pratiques">
+    <div><h4>Livraison</h4><p>Dans tout Lomé : Bè, Tokoin, Agoè, Adidogomé… Le jour même pour toute commande avant 14 h.</p></div>
+    <div><h4>Paiement</h4><p>À la livraison, ou par T-Money et Flooz.</p></div>
+    <div><h4>Horaires</h4><p>Du lundi au samedi, de 8 h à 19 h. Réponse rapide sur WhatsApp.</p></div>
+  </section>
+
+  <footer>Boutique, produits et prix fictifs, pour l'exemple. Dans votre version, le message de commande arrive directement sur votre WhatsApp.</footer>
+</main>
+
+<div class="bar" id="bar" aria-live="polite"><a id="barlink" href="#" target="_blank" rel="noopener"><span id="bartxt">Commander</span><span id="bartot"></span></a></div>
+
+<script>
+{
+const SHOP='Dzidzo Beauté';
+const WA='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
+
+/* little product drawings */
+const D={
+ bottle:(c,cap,o={})=>`<svg viewBox="0 0 100 130" aria-hidden="true">${o.handle?`<path d="M58 14c16-2 17 18 3 18" fill="none" stroke="${o.handle}" stroke-width="5" stroke-linecap="round"/>`:''}<rect x="40" y="8" width="22" height="16" rx="5" fill="${cap}"/>${o.straw?`<rect x="56" y="0" width="5" height="14" rx="2" fill="${o.straw}"/>`:''}<rect x="34" y="24" width="34" height="98" rx="13" fill="${c}"/>${o.sleeve?`<rect x="34" y="56" width="34" height="44" fill="${o.sleeve}"/><circle cx="44" cy="68" r="5" fill="none" stroke="#ffd84d" stroke-width="2"/><circle cx="58" cy="86" r="5" fill="none" stroke="#ffd84d" stroke-width="2"/><circle cx="44" cy="92" r="2" fill="#ffd84d"/><circle cx="58" cy="64" r="2" fill="#ffd84d"/>`:''}${o.band?`<rect x="34" y="62" width="34" height="22" fill="${o.band}"/>`:''}<rect x="40" y="34" width="5" height="78" rx="2.5" fill="#fff" opacity=".45"/></svg>`,
+ jar:(c,lid,lab)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="22" y="30" width="56" height="12" rx="4" fill="${lid}"/><rect x="24" y="40" width="52" height="48" rx="11" fill="${c}"/><rect x="31" y="54" width="38" height="20" rx="4" fill="${lab}"/><rect x="29" y="44" width="4" height="36" rx="2" fill="#fff" opacity=".4"/></svg>`,
+ dropper:(c,bulb)=>`<svg viewBox="0 0 100 120" aria-hidden="true"><ellipse cx="50" cy="16" rx="9" ry="12" fill="${bulb}"/><rect x="40" y="24" width="20" height="14" rx="3" fill="#d8b46a"/><rect x="30" y="38" width="40" height="72" rx="10" fill="${c}"/><rect x="36" y="62" width="28" height="26" rx="3" fill="#fff6e0"/><rect x="35" y="44" width="4" height="60" rx="2" fill="#fff" opacity=".35"/></svg>`,
+ pump:(c,lab)=>`<svg viewBox="0 0 100 130" aria-hidden="true"><rect x="44" y="6" width="26" height="7" rx="3" fill="#3a2a22"/><rect x="47" y="10" width="7" height="20" fill="#3a2a22"/><rect x="40" y="28" width="20" height="10" rx="3" fill="#3a2a22"/><rect x="28" y="38" width="44" height="84" rx="14" fill="${c}"/><rect x="34" y="66" width="32" height="30" rx="4" fill="${lab}"/><rect x="33" y="46" width="5" height="66" rx="2.5" fill="#fff" opacity=".4"/></svg>`,
+ soap:(c)=>`<svg viewBox="0 0 100 80" aria-hidden="true"><ellipse cx="50" cy="66" rx="40" ry="6" fill="#000" opacity=".12"/><rect x="12" y="24" width="76" height="40" rx="16" fill="${c}"/><ellipse cx="38" cy="34" rx="14" ry="3" fill="#fff" opacity=".2"/><circle cx="74" cy="16" r="6" fill="none" stroke="#bfa9a2" stroke-width="2"/><circle cx="84" cy="8" r="3" fill="none" stroke="#bfa9a2" stroke-width="2"/></svg>`,
+ tube:(c,cap)=>`<svg viewBox="0 0 100 120" aria-hidden="true"><path d="M30 10h40l-4 84H34Z" fill="${c}"/><rect x="28" y="6" width="44" height="8" rx="2" fill="#e6d8cc"/><rect x="38" y="94" width="24" height="18" rx="4" fill="${cap}"/><rect x="40" y="34" width="20" height="30" rx="3" fill="#fff" opacity=".85"/><circle cx="50" cy="49" r="7" fill="#ffd84d"/></svg>`,
+ box:(c,rib)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="16" y="40" width="68" height="50" rx="6" fill="${c}"/><rect x="12" y="30" width="76" height="16" rx="4" fill="${c}" opacity=".85"/><rect x="45" y="30" width="10" height="60" fill="${rib}"/><path d="M50 30c-14-20-28-6-14 0M50 30c14-20 28-6 14 0" fill="none" stroke="${rib}" stroke-width="5" stroke-linecap="round"/></svg>`
+};
+
+const CATS=[['all','Tout'],['gourdes','Gourdes'],['visage','Visage'],['corps','Corps'],['coffrets','Coffrets']];
+const P=[
+ {id:'g1',cat:'gourdes',n:'Gourde inox isotherme 500 ml',d:"Garde l'eau fraîche toute la journée, même au marché.",p:6500,bg:'#e8f1f6',a:D.bottle('#f3efe9','#b5835a',{band:'#ffd84d'}),f:'Le plus demandé'},
+ {id:'g2',cat:'gourdes',n:'Gourde inox 750 ml, anse bambou',d:'Grande contenance, anse en bambou pour la porter.',p:8000,bg:'#efe9f6',a:D.bottle('#2f5d50','#c8a274',{handle:'#c8a274'})},
+ {id:'g3',cat:'gourdes',n:'Gourde enfant 350 ml avec paille',d:"Légère, ne fuit pas dans le sac d'école.",p:4500,bg:'#fff1dc',a:D.bottle('#ff8a5c','#ffd84d',{straw:'#3a2a22'}),f:'Nouveau'},
+ {id:'g4',cat:'gourdes',n:'Gourde verre, housse en pagne',d:'Verre épais protégé par une housse cousue main.',p:5500,bg:'#f6e6ea',a:D.bottle('#cfe7ee','#3a2a22',{sleeve:'#7a1233'})},
+ {id:'v1',cat:'visage',n:'Sérum éclat vitamine C, 30 ml',d:'Quelques gouttes le matin pour un teint lumineux.',p:7000,bg:'#fff1dc',a:D.dropper('#c27a2c','#3a2a22')},
+ {id:'v2',cat:'visage',n:'Savon noir au karité',d:'Nettoie en douceur le visage et le corps.',p:1500,bg:'#efeae4',a:D.soap('#3a2a22')},
+ {id:'v3',cat:'visage',n:'Gel aloe vera pur, 200 ml',d:'Apaise après le soleil, hydrate sans coller.',p:3500,bg:'#e6f3e6',a:D.tube('#4fa35a','#2f6b37')},
+ {id:'v4',cat:'visage',n:'Crème de jour hydratante',d:'Texture légère, pénètre vite, sans parfum fort.',p:6000,bg:'#f6e6ea',a:D.jar('#fff','#7a1233','#ffd84d')},
+ {id:'c1',cat:'corps',n:'Beurre de karité brut, 250 g',d:'Karité non raffiné, pour la peau et les cheveux.',p:2500,bg:'#fff6e0',a:D.jar('#fff6e0','#5a3a24','#7a1233'),f:'Plus que 4'},
+ {id:'c2',cat:'corps',n:'Huile de coco vierge, 250 ml',d:'Pressée à froid, pour le corps et les pointes.',p:3000,bg:'#e8f1f6',a:D.pump('#f3efe9','#3f8f4a')},
+ {id:'c3',cat:'corps',n:'Lait corporel au baobab, 400 ml',d:'Nourrit les peaux sèches, odeur douce.',p:5000,bg:'#efe9f6',a:D.pump('#e9d3b4','#7a1233')},
+ {id:'c4',cat:'corps',n:'Gommage sucre et citron',d:'Une fois par semaine pour une peau toute douce.',p:4000,bg:'#fffbd6',a:D.jar('#ffe9a8','#3f8f4a','#fff')},
+ {id:'k1',cat:'coffrets',n:'Coffret fraîcheur',d:'Gourde 500 ml, savon noir et beurre de karité.',p:9500,bg:'#f6e6ea',a:D.box('#7a1233','#ffd84d'),f:'Idée cadeau'},
+ {id:'k2',cat:'coffrets',n:'Coffret éclat visage',d:'Sérum vitamine C, crème de jour et gel aloe.',p:15000,bg:'#fff1dc',a:D.box('#2f5d50','#ffd84d')}
+];
+
+const F=n=>n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ')+' F';
+const wa=t=>'https://wa.me/?text='+encodeURIComponent(t);
+let cat='all',cart={};
+
+function chips(){
+ document.getElementById('chips').innerHTML=CATS.map(([k,l])=>`<button type="button" data-c="${k}" aria-pressed="${k===cat}">${l}</button>`).join('');
+}
+function card(x){
+ const q=cart[x.id]||0;
+ const solo=wa(`Bonjour ${SHOP}, je souhaite commander : ${x.n} (${F(x.p)}). Est-ce disponible ?`);
+ return `<article class="card"><div class="pic" style="background:${x.bg}">${x.a}${x.f?`<span class="flag">${x.f}</span>`:''}<span class="price">${F(x.p)}</span></div>
+ <div class="body"><h3>${x.n}</h3><p>${x.d}</p><div class="acts">${q?`<div class="qty"><button type="button" data-m="${x.id}" aria-label="Retirer un">−</button><b>${q}</b><button type="button" data-a="${x.id}" aria-label="Ajouter un">+</button></div>`:`<button type="button" class="btn" data-a="${x.id}">Ajouter</button>`}
+ <a class="solo" href="${solo}" target="_blank" rel="noopener" aria-label="Commander seulement cet article sur WhatsApp">${WA}</a></div></div></article>`;
+}
+function list(){
+ const groups=cat==='all'?CATS.slice(1):CATS.filter(c=>c[0]===cat);
+ document.getElementById('list').innerHTML=groups.map(([k,l])=>`<h2>${l}</h2><div class="grid">${P.filter(x=>x.cat===k).map(card).join('')}</div>`).join('');
+}
+function bar(){
+ const items=P.filter(x=>cart[x.id]);
+ const n=items.reduce((s,x)=>s+cart[x.id],0),tot=items.reduce((s,x)=>s+cart[x.id]*x.p,0);
+ document.getElementById('bar').classList.toggle('on',n>0);
+ document.getElementById('bartxt').textContent=`Commander ${n} article${n>1?'s':''} sur WhatsApp`;
+ document.getElementById('bartot').textContent=F(tot);
+ const msg=`Bonjour ${SHOP}, je souhaite commander :\n`+items.map(x=>`- ${cart[x.id]} × ${x.n} (${F(cart[x.id]*x.p)})`).join('\n')+`\n\nTotal : ${F(tot)}\nMon quartier pour la livraison : `;
+ document.getElementById('barlink').href=wa(msg);
+}
+function draw(){chips();list();bar()}
+
+document.getElementById('chips').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-c]');if(!b)return;
+ cat=b.dataset.c;draw();
+});
+document.getElementById('list').addEventListener('click',e=>{
+ const a=e.target.closest('[data-a]'),m=e.target.closest('[data-m]');
+ if(a){cart[a.dataset.a]=(cart[a.dataset.a]||0)+1}
+ else if(m){const k=m.dataset.m;cart[k]=Math.max(0,(cart[k]||0)-1);if(!cart[k])delete cart[k]}
+ else return;
+ const id=(a||m).dataset.a||(a||m).dataset.m;
+ list();bar();
+ const f=document.querySelector(`[data-a="${id}"]`);f&&f.focus({preventScroll:true});
+});
+
+const h=undefined;
+h?.snapshot?.(()=>({cat,cart}));
+const start=d=>{if(d&&d.cart){cart=d.cart;cat=d.cat||'all'}draw()};
+h?.ready?h.ready(start):start(h?.data??{});
+}
+</script>
+</body>
+</html>
